@@ -88,25 +88,25 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 px-6 py-12">
       <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-widest text-blue-700">
+        <p className="text-sm font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-300">
           Chronopulse Reactor
         </p>
         <h1 className="text-3xl font-bold tracking-tight">
           Timeline anomaly reports
         </h1>
-        <p className="text-zinc-600">
+        <p className="text-zinc-600 dark:text-zinc-300">
           Log a strange event and see the latest reports from the team.
         </p>
       </header>
 
       <form
         onSubmit={submitPing}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm"
+        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 text-zinc-950 shadow-sm"
       >
         <label className="block space-y-1">
           <span className="font-medium">Anomaly</span>
           <select
-            className="block w-full rounded-md border border-zinc-300 p-2"
+            className="block w-full rounded-md border border-zinc-300 bg-white p-2 text-zinc-950"
             value={anomaly}
             onChange={(event) => setAnomaly(event.target.value as AnomalyKey)}
           >
@@ -121,7 +121,7 @@ export default function Home() {
         <label className="block space-y-1">
           <span className="font-medium">Codename</span>
           <input
-            className="block w-full rounded-md border border-zinc-300 p-2"
+            className="block w-full rounded-md border border-zinc-300 bg-white p-2 text-zinc-950 placeholder:text-zinc-500"
             maxLength={32}
             value={codename}
             onChange={(event) => setCodename(event.target.value)}
@@ -132,7 +132,7 @@ export default function Home() {
         <label className="block space-y-1">
           <span className="font-medium">What happened?</span>
           <textarea
-            className="block w-full rounded-md border border-zinc-300 p-2"
+            className="block w-full rounded-md border border-zinc-300 bg-white p-2 text-zinc-950 placeholder:text-zinc-500"
             maxLength={120}
             rows={3}
             value={note}
@@ -162,13 +162,13 @@ export default function Home() {
         </h2>
 
         {isLoading ? (
-          <p className="text-zinc-600">Loading reports...</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Loading reports...</p>
         ) : data ? (
           <>
             <ul className="grid gap-3 sm:grid-cols-3">
               {anomalies.map((item) => (
                 <li
-                  className="rounded-xl border border-zinc-200 bg-white p-4"
+                  className="rounded-xl border border-zinc-200 bg-white p-4 text-zinc-950"
                   key={item.key}
                 >
                   <p className="text-sm text-zinc-600">{item.label}</p>
@@ -180,12 +180,12 @@ export default function Home() {
             </ul>
 
             {data.pings.length === 0 ? (
-              <p className="text-zinc-600">No reports yet.</p>
+              <p className="text-zinc-600 dark:text-zinc-300">No reports yet.</p>
             ) : (
               <ul className="space-y-3">
                 {data.pings.map((ping) => (
                   <li
-                    className="rounded-xl border border-zinc-200 bg-white p-4"
+                    className="rounded-xl border border-zinc-200 bg-white p-4 text-zinc-950"
                     key={ping.id}
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -205,7 +205,7 @@ export default function Home() {
             )}
           </>
         ) : (
-          <p className="text-zinc-600">Reports are unavailable.</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Reports are unavailable.</p>
         )}
       </section>
     </main>
